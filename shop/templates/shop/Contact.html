@@ -1,0 +1,63 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+<style>
+    body {
+        position: relative;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        background-color: #ffe4e1; /* baby pink fallback */
+    }
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        background-image: url("{% static 'shop/images/backg.jpg' %}");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        filter: blur(0px) brightness(0.9);
+    }
+    .contact-content {
+        background: rgba(255,255,255,0.85);
+        padding: 2rem;
+        border-radius: 10px;
+        max-width: 700px;
+        margin: 3rem auto;
+        position: relative;
+        z-index: 1;
+    }
+</style>
+<div class="contact-content">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you! Please reach out via:</p>
+    <ul>
+      <li>Email: support@eshop.com</li>
+      <li>Phone: +91 7770076476</li>
+      <li>Address: loni kalbhor,Pune, Maharashtra, India</li>
+    </ul>
+    <form method="POST">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Your Email</label>
+        <input type="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Message</label>
+        <textarea class="form-control" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-success">Send</button>
+    </form>
+</div>
+{% endblock %}

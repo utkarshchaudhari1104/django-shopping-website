@@ -1,0 +1,42 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+<style>
+    body {
+        position: relative;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        background-color: #f0f0f0;
+    }
+    .bg-about {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        z-index: -1;
+        background-image: url("{% static 'shop/images/backg.jpg' %}");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-attachment: fixed;
+        filter: blur(0px) brightness(0.9);
+    }
+    .about-content {
+        background: rgba(255,255,255,0.95);
+        padding: 2rem;
+        border-radius: 10px;
+        max-width: 700px;
+        margin: 3rem auto;
+        position: relative;
+        z-index: 1;
+    }
+</style>
+<div class="bg-about"></div>
+<div class="about-content">
+    <h2>About Us</h2>
+    <p>Welcome to <b>E-Shop</b>, your trusted destination for smart and secure online shopping. We bring you the latest gadgets, smartphones, laptops, and accessories at unbeatable prices, delivered right to your doorstep.<br><br>
+    Our mission is to make shopping easy, reliable, and affordable, while our vision is to become the most customer-centric e-commerce platform.</p>
+</div>
+{% endblock %}

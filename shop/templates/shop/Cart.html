@@ -1,0 +1,35 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block title %}Cart - E-Shop{% endblock %}
+{% block content %}
+<h2>Your Cart</h2>
+
+{% if cart_items %}
+<table class="table table-hover align-middle">
+  <thead>
+    <tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for item in cart_items %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.qty }}</td>
+      <td>₹{{ item.price }}</td>
+      <td>₹{{ item.subtotal }}</td>
+      <td>
+        <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger btn-sm">Remove</a>
+      </td>
+    </tr>
+    {% endfor %}
+    <tr>
+      <td colspan="3" class="text-end fw-bold">Total</td>
+      <td class="fw-bold">₹{{ total }}</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<a href="#" class="btn btn-warning">Proceed to Checkout</a>
+{% else %}
+  <div class="alert alert-info">Your cart is empty.</div>
+{% endif %}
+{% endblock %}

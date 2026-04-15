@@ -1,0 +1,21 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+<h2>Login</h2>
+<form method="POST" class="w-50">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Username</label>
+    <input type="text" name="username" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input type="password" name="password" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Login</button>
+</form>
+{% for message in messages %}
+  <div class="alert alert-info mt-3">{{ message }}</div>
+{% endfor %}
+{% endblock %}

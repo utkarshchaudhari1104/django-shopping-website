@@ -1,0 +1,47 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Home - E-Shop{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Featured Products</h2>
+
+<style>
+.product-img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.product-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+</style>
+
+<div class="row">
+{% for product in products %}
+  <div class="col-md-6 mb-4">
+    <div class="card shadow-sm p-3">
+      <div class="product-row">
+        <img src="{% static product.img %}" class="product-img" alt="{{ product.name }}">
+        <div>
+          <h5 class="card-title">
+            {% if product.id %}
+              <a href="{% url 'product_detail' product.id %}" style="text-decoration:none;color:inherit;">
+                {{ product.name }}
+              </a>
+            {% else %}
+              {{ product.name }}
+            {% endif %}
+          </h5>
+          <p class="card-text fw-bold">₹{{ product.price|intcomma }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

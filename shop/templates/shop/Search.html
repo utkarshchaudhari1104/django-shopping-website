@@ -1,0 +1,37 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block title %}Search - E-Shop{% endblock %}
+{% block content %}
+<h2 class="mb-3">Search</h2>
+
+<form method="get" action="{% url 'search' %}" class="row g-2 mb-3">
+  <div class="col">
+    <input name="q" class="form-control" placeholder="Search products..." value="{{ query }}">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-success">Search</button>
+  </div>
+</form>
+
+{% if query %}
+  <p>Showing results for: <strong>{{ query }}</strong></p>
+  {% if results %}
+    <div class="row">
+      {% for product in results %}
+      <div class="col-md-4">
+        <div class="card mb-3">
+          <img src="{% static product.img %}" class="card-img-top" style="height:100px; width: 35%;" object-fit:cover;">
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text">₹{{ product.price }}</p>
+            <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary btn-sm">Add to cart</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-warning">No products found.</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

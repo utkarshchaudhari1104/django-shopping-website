@@ -1,0 +1,4 @@
+/* shop/static/shop/css/style.css */
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.card { border-radius: 12px; }
+.navbar-brand { font-weight: 700; }
